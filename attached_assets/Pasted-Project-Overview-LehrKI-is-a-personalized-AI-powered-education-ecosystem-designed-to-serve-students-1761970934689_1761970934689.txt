@@ -1,0 +1,419 @@
+Project Overview
+
+LehrKI is a personalized AI-powered education ecosystem designed to serve students, teachers, and administrators.
+It provides adaptive learning, automated assessments, analytics, and communication tools — all integrated with intelligent AI capabilities.
+
+👥 User Roles & Access Control
+Student Role
+
+Access learning materials and quizzes
+
+Take assessments and track progress
+
+View personal performance metrics
+
+Use AI study assistance and tutoring
+
+Participate in community forums
+
+Teacher Role
+
+Access all student features
+
+Create/manage quizzes and assessments
+
+Generate AI-assisted parent letters
+
+Use rubric and grading tools
+
+Manage a resource library
+
+Access an analytics dashboard
+
+Admin Role
+
+Access all teacher features
+
+Manage users, content, and settings
+
+Control themes and customization
+
+Inject custom HTML/CSS/JS code
+
+Monitor system health and usage analytics
+
+🧭 Core Pages & Routes
+Public Pages
+
+Landing Page – Overview, features, pricing, and call-to-action
+
+Login / Admin Login – Secure user and admin authentication
+
+Register – Role-based registration with email verification
+
+Pricing – Subscription plans, comparisons, and checkout
+
+System Health – Displays current service status
+
+Authenticated Pages
+
+Teacher Dashboard – Actions, statistics, quizzes, and communications
+
+Student Dashboard – Progress overview, assigned quizzes, and insights
+
+Admin Dashboard – User, system, and content control
+
+🧩 Functional Modules & Features
+1. Quiz & Assessment System
+
+Manual and AI-powered quiz generation
+
+Question types: multiple choice, true/false, short answer
+
+Difficulty and topic selection
+
+Assessment management and automated grading
+
+Rubric integration and due date handling
+
+2. AI-Powered Learning Tools
+
+Content summarization (brief, detailed, or bullet-point)
+
+Personalized learning path generation
+
+Automated grading and feedback
+
+Study schedule generation with deadlines and breaks
+
+Performance prediction and risk analysis
+
+Adaptive question generation for weak areas
+
+AI-powered chatbot with contextual educational support
+
+3. Parent Communication
+
+Generate AI-written parent letters in multiple tones and formats
+
+Support for multiple languages and student contexts
+
+Save and manage communication history
+
+4. Rubric & Grading
+
+Rubric creation with criteria and score weights
+
+Automated and manual grading options
+
+Grade calculators with “what-if” scenarios and grade planning
+
+5. Progress Tracking
+
+Skill-based tracking and goal setting
+
+Milestone visualization and time-based tracking
+
+Progress analytics with charts and history
+
+6. Resource Library
+
+Upload and organize resources (documents, videos, links)
+
+Categorize by subject and grade
+
+Manage public and private sharing
+
+Track downloads and engagement
+
+7. Research & Academic Tools
+
+AI-powered research assistant for summarizing sources
+
+Academic citation generator (APA, MLA, Chicago)
+
+Fact checker with confidence scoring and sources
+
+8. Professional Development
+
+Training modules with lessons and certification
+
+Skill assessment tools and progress analytics
+
+Certification generation and verification system
+
+9. Community & Collaboration
+
+Forum for discussions with categories, likes, and replies
+
+Live chat widget for user communication
+
+Real-time messaging and notifications
+
+10. Analytics & Reporting
+
+Student and subject-level analytics
+
+Engagement and performance tracking
+
+Advanced analytics and predictive models
+
+Custom reporting and data export options
+
+11. Admin & System Tools
+
+User management with bulk actions
+
+Site theme customization and preview
+
+Dynamic content management system
+
+Custom code injection for advanced customization
+
+System health and performance overview
+
+Database optimization and maintenance utilities
+
+12. Token & Subscription System
+
+Token balance tracking and usage history
+
+Subscription plans with monthly limits
+
+Stripe-based payment integration
+
+Token allocation and feature gating
+
+Webhook and subscription management
+
+13. Internationalization
+
+Full multi-language support
+
+Auto-detection and user preference storage
+
+Supported languages: English, German, Spanish, French
+
+14. Security & Compliance
+
+Secure authentication
+
+Role-based access control (RBAC)
+
+Session management and credential locking
+
+Data encryption, input validation, and protection from common attacks
+
+CSRF, XSS, and SQL-injection prevention
+
+📊 Database & Data Models
+
+Design and manage relational models for:
+
+Core Models
+
+User (authentication, profile, roles, preferences)
+
+OAuth (third-party sign-ins)
+
+Subscription (plan details and limits)
+
+TokenTransaction (tracking usage and allocations)
+
+Educational Models
+
+Quiz, QuizQuestion, QuizAttempt
+
+Assessment, AssessmentSubmission, Rubric
+
+Communication Models
+
+ParentLetter, ParentCommunication, ChatMessage, NotificationLog
+
+Tracking Models
+
+ProgressTracker, GradeCalculation
+
+Resource Models
+
+ResourceLibrary, PromptCollection
+
+Research Models
+
+ResearchAssistant, Citation, FactCheck
+
+Professional Development
+
+TrainingModule, ModuleEnrollment, SkillAssessment, Certification, EarnedCertification
+
+Community & Admin Models
+
+CommunityPost, Feedback, SiteTheme, SiteContent, CustomCode, Organization
+
+🔗 API Endpoints (Logic-Level Overview)
+Authentication
+
+Register, login (user/admin), profile fetch/update
+
+Quizzes
+
+CRUD for quizzes
+
+AI quiz generation and submission
+
+Result and score retrieval
+
+Parent Letters
+
+Generate and list parent letters
+
+AI Services
+
+Summarization, grading, learning path, study plan, adaptive quiz, prediction
+
+Assessments
+
+Create, list, submit, and manage assessments
+
+Rubrics
+
+CRUD operations
+
+Progress Tracker
+
+CRUD for goals and progress
+
+Resources
+
+CRUD for educational resources
+
+Research & Citation
+
+Research generation, citation saving, and fact checks
+
+Professional Development
+
+Manage training modules, skill assessments, and certifications
+
+Community
+
+Manage posts, likes, and discussions
+
+Notifications
+
+Fetch, send, and mark notifications as read
+
+Analytics
+
+Overview, advanced insights, ML predictions
+
+Search
+
+Global and category-based search with fuzzy matching
+
+Admin
+
+Manage users, themes, content, and code
+
+Maintenance and system operations
+
+Data export and demo data creation
+
+System
+
+Health checks and service diagnostics
+
+⚙️ Frontend Structure & UI Components (Conceptual)
+Layouts
+
+Navbar, Sidebar, Footer, Theme Toggle, Language Selector
+
+Dashboards
+
+Cards, charts, and analytics summaries
+
+Quick action panels and recent activities
+
+AI Tools
+
+Widgets for summarization, grading, and adaptive learning
+
+Modular results display and input panels
+
+Communication & Interaction
+
+Chatbot, live chat, notifications, and community forum UI
+
+Feedback modals and forms
+
+Utility Components
+
+Captcha, Protected Routes, Search Bar, Real-time indicators
+
+🧠 Context Providers / States (Conceptual)
+
+Authentication context (user session management)
+
+Theme context (light/dark themes)
+
+Notification context
+
+Language context (i18n settings)
+
+Membership context (plan and token state)
+
+💳 Subscription Plans
+Plan	Tokens	Features	Notes
+Free	Limited	Basic tools + community access	Entry-level
+Basic	Medium	AI features + support	For teachers
+Premium	Unlimited	All AI + analytics + branding	Most popular
+Enterprise	Custom	Dedicated setup, SLA, integrations	For institutions
+🛡️ Security Measures
+
+Password hashing
+
+JWT session system
+
+Input validation
+
+Role-based control
+
+CORS protection
+
+CSRF/XSS/SQL injection prevention
+
+Admin credential lock
+
+Token expiration handling
+
+🚀 Performance Optimization
+
+Efficient caching
+
+Lazy loading and code splitting
+
+Database indexing and pooling
+
+Optimized pagination and searching
+
+Real-time WebSocket connection management
+
+♿ Accessibility & UX
+
+Keyboard navigation
+
+Screen reader support
+
+ARIA attributes and semantic markup
+
+Color contrast compliance
+
+Focus states and alt text for media
+
+🌐 Multi-language Support
+
+Support English, German, Spanish, French
+
+Contextual translation for all UI and AI content
+
+User preference persistence
