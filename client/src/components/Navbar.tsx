@@ -1,4 +1,4 @@
-import { Moon, Sun, Globe, Bell, User, Menu } from 'lucide-react';
+import { Moon, Sun, Globe, Bell, User, Menu, LayoutDashboard, MessageSquare } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   DropdownMenu,
@@ -10,7 +10,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { useTheme } from '@/contexts/ThemeContext';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { Link } from 'wouter';
+import { useLocation } from 'wouter';
 import { useState } from 'react';
 
 interface NavbarProps {
@@ -22,32 +22,72 @@ interface NavbarProps {
 export function Navbar({ variant = 'landing', userRole, userName }: NavbarProps) {
   const { theme, toggleTheme } = useTheme();
   const { language, setLanguage, t } = useLanguage();
+  const [, setLocation] = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-16 items-center justify-between px-4 md:px-8">
         <div className="flex items-center gap-6">
-          <Link href="/" data-testid="link-home">
-            <div className="flex items-center gap-2 hover-elevate rounded-md px-2 py-1">
-              <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary">
-                <span className="text-lg font-bold text-primary-foreground">L</span>
-              </div>
-              <span className="text-xl font-bold tracking-tight">LehrKI</span>
+          <button
+            onClick={() => setLocation('/')}
+            className="flex items-center gap-2 hover-elevate rounded-md px-2 py-1"
+            data-testid="link-home"
+          >
+            <div className="flex h-8 w-8 items-center justify-center rounded-md bg-primary">
+              <span className="text-lg font-bold text-primary-foreground">L</span>
             </div>
-          </Link>
+            <span className="text-xl font-bold tracking-tight">LehrKI</span>
+          </button>
+
+          {/* Dashboard button when authenticated and on home page */}
+          {variant === 'authenticated' && (
+            <Button
+              variant="default"
+              size="sm"
+              onClick={() => {
+                if (userRole === 'admin') {
+                  setLocation('/dashboard/admin');
+                } else if (userRole === 'teacher') {
+                  setLocation('/dashboard/teacher');
+                } else {
+                  setLocation('/dashboard/student');
+                }
+              }}
+              className="gap-2"
+              data-testid="button-dashboard"
+            >
+              <LayoutDashboard className="h-4 w-4" />
+              <span className="hidden sm:inline">Dashboard</span>
+            </Button>
+          )}
 
           {variant === 'landing' && (
             <nav className="hidden md:flex items-center gap-1">
-              <Link href="/" data-testid="link-nav-home">
-                <Button variant="ghost" size="sm">{t('nav.home')}</Button>
-              </Link>
-              <Link href="#features" data-testid="link-nav-features">
-                <Button variant="ghost" size="sm">{t('nav.features')}</Button>
-              </Link>
-              <Link href="#pricing" data-testid="link-nav-pricing">
-                <Button variant="ghost" size="sm">{t('nav.pricing')}</Button>
-              </Link>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => setLocation('/')}
+                data-testid="link-nav-home"
+              >
+                {t('nav.home')}
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' })}
+                data-testid="link-nav-features"
+              >
+                {t('nav.features')}
+              </Button>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={() => document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth' })}
+                data-testid="link-nav-pricing"
+              >
+                {t('nav.pricing')}
+              </Button>
             </nav>
           )}
         </div>
@@ -86,7 +126,22 @@ export function Navbar({ variant = 'landing', userRole, userName }: NavbarProps)
 
           {variant === 'authenticated' ? (
             <>
-              <Button variant="ghost" size="icon" className="relative" data-testid="button-notifications">
+              <Button 
+                variant="ghost" 
+                size="icon" 
+                onClick={() => setLocation('/messages')}
+                data-testid="button-messages"
+              >
+                <MessageSquare className="h-4 w-4" />
+              </Button>
+
+              <Button
+                variant="ghost"
+                size="icon"
+                className="relative"
+                onClick={() => setLocation('/notifications')}
+                data-testid="button-notifications"
+              >
                 <Bell className="h-4 w-4" />
                 <span className="absolute top-1 right-1 h-2 w-2 rounded-full bg-destructive" />
               </Button>
@@ -104,19 +159,45 @@ export function Navbar({ variant = 'landing', userRole, userName }: NavbarProps)
                   </Button>
                 </DropdownMenuTrigger>
                 <DropdownMenuContent align="end">
-                  <DropdownMenuItem data-testid="button-profile">Profile</DropdownMenuItem>
-                  <DropdownMenuItem data-testid="button-settings">Settings</DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => setLocation('/profile')} data-testid="button-profile">
+                    {t('nav.profile')}
+                  </DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => setLocation('/settings')} data-testid="button-settings">
+                    {t('nav.settings')}
+                  </DropdownMenuItem>
+                  {userRole === 'admin' && (
+                    <>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem onClick={() => setLocation('/dashboard/admin')} data-testid="button-admin">
+                        Admin Panel
+                      </DropdownMenuItem>
+                    </>
+                  )}
                   <DropdownMenuSeparator />
-                  <DropdownMenuItem data-testid="button-logout">Logout</DropdownMenuItem>
+                  <DropdownMenuItem onClick={() => { setLocation('/login'); window.location.reload(); }} data-testid="button-logout">
+                    {t('nav.logout')}
+                  </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
             </>
           ) : (
             <>
-              <Button variant="ghost" size="sm" className="hidden md:inline-flex" data-testid="button-login">
+              <Button
+                variant="ghost"
+                size="sm"
+                className="hidden md:inline-flex"
+                onClick={() => setLocation('/login')}
+                data-testid="button-login"
+              >
                 {t('nav.login')}
               </Button>
-              <Button size="sm" data-testid="button-signup">{t('nav.signup')}</Button>
+              <Button
+                size="sm"
+                onClick={() => setLocation('/register')}
+                data-testid="button-signup"
+              >
+                {t('nav.signup')}
+              </Button>
             </>
           )}
 
@@ -135,14 +216,42 @@ export function Navbar({ variant = 'landing', userRole, userName }: NavbarProps)
       {mobileMenuOpen && variant === 'landing' && (
         <div className="border-t md:hidden">
           <nav className="container flex flex-col gap-2 p-4">
-            <Button variant="ghost" className="justify-start" data-testid="button-mobile-home">
+            <Button
+              variant="ghost"
+              className="justify-start"
+              onClick={() => { setLocation('/'); setMobileMenuOpen(false); }}
+              data-testid="button-mobile-home"
+            >
               {t('nav.home')}
             </Button>
-            <Button variant="ghost" className="justify-start" data-testid="button-mobile-features">
+            <Button
+              variant="ghost"
+              className="justify-start"
+              onClick={() => { document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' }); setMobileMenuOpen(false); }}
+              data-testid="button-mobile-features"
+            >
               {t('nav.features')}
             </Button>
-            <Button variant="ghost" className="justify-start" data-testid="button-mobile-pricing">
+            <Button
+              variant="ghost"
+              className="justify-start"
+              onClick={() => { document.getElementById('pricing')?.scrollIntoView({ behavior: 'smooth' }); setMobileMenuOpen(false); }}
+              data-testid="button-mobile-pricing"
+            >
               {t('nav.pricing')}
+            </Button>
+            <Button
+              variant="ghost"
+              className="justify-start"
+              onClick={() => { setLocation('/login'); setMobileMenuOpen(false); }}
+            >
+              {t('nav.login')}
+            </Button>
+            <Button
+              className="justify-start"
+              onClick={() => { setLocation('/register'); setMobileMenuOpen(false); }}
+            >
+              {t('nav.signup')}
             </Button>
           </nav>
         </div>

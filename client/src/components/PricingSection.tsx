@@ -2,6 +2,7 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Check } from 'lucide-react';
+import { useLocation } from 'wouter';
 
 const plans = [
   {
@@ -76,6 +77,8 @@ const plans = [
 ];
 
 export function PricingSection() {
+  const [, setLocation] = useLocation();
+
   return (
     <section id="pricing" className="py-20 md:py-32 bg-muted/30">
       <div className="container px-4 md:px-8">
@@ -126,6 +129,7 @@ export function PricingSection() {
               <Button
                 className="w-full"
                 variant={plan.popular ? 'default' : 'outline'}
+                onClick={() => setLocation('/register')}
                 data-testid={`button-pricing-${plan.name.toLowerCase()}`}
               >
                 {plan.cta}

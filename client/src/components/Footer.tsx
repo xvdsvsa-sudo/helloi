@@ -1,9 +1,14 @@
-import { Link } from 'wouter';
+import { useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { SiGithub, SiX, SiLinkedin } from 'react-icons/si';
 
 export function Footer() {
+  const [, setLocation] = useLocation();
+
+  const scrollToSection = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  };
+
   return (
     <footer className="border-t bg-muted/30">
       <div className="container px-4 md:px-8 py-12">
@@ -11,39 +16,104 @@ export function Footer() {
           <div>
             <h4 className="font-semibold mb-4">Product</h4>
             <ul className="space-y-2">
-              <li><Link href="#features" className="text-sm text-muted-foreground hover:text-foreground">Features</Link></li>
-              <li><Link href="#pricing" className="text-sm text-muted-foreground hover:text-foreground">Pricing</Link></li>
-              <li><a href="#" className="text-sm text-muted-foreground hover:text-foreground">Roadmap</a></li>
-              <li><a href="#" className="text-sm text-muted-foreground hover:text-foreground">Updates</a></li>
+              <li>
+                <button
+                  onClick={() => scrollToSection('features')}
+                  className="text-sm text-muted-foreground hover:text-foreground"
+                >
+                  Features
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => scrollToSection('pricing')}
+                  className="text-sm text-muted-foreground hover:text-foreground"
+                >
+                  Pricing
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => setLocation('/login')}
+                  className="text-sm text-muted-foreground hover:text-foreground"
+                >
+                  Get Started
+                </button>
+              </li>
             </ul>
           </div>
 
           <div>
             <h4 className="font-semibold mb-4">Resources</h4>
             <ul className="space-y-2">
-              <li><a href="#" className="text-sm text-muted-foreground hover:text-foreground">Documentation</a></li>
-              <li><a href="#" className="text-sm text-muted-foreground hover:text-foreground">API Reference</a></li>
-              <li><a href="#" className="text-sm text-muted-foreground hover:text-foreground">Guides</a></li>
-              <li><a href="#" className="text-sm text-muted-foreground hover:text-foreground">Support</a></li>
+              <li>
+                <button
+                  onClick={() => setLocation('/quizzes')}
+                  className="text-sm text-muted-foreground hover:text-foreground"
+                >
+                  Quizzes
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => setLocation('/resources')}
+                  className="text-sm text-muted-foreground hover:text-foreground"
+                >
+                  Library
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => setLocation('/community')}
+                  className="text-sm text-muted-foreground hover:text-foreground"
+                >
+                  Community
+                </button>
+              </li>
             </ul>
           </div>
 
           <div>
             <h4 className="font-semibold mb-4">Company</h4>
             <ul className="space-y-2">
-              <li><a href="#" className="text-sm text-muted-foreground hover:text-foreground">About</a></li>
-              <li><a href="#" className="text-sm text-muted-foreground hover:text-foreground">Blog</a></li>
-              <li><a href="#" className="text-sm text-muted-foreground hover:text-foreground">Careers</a></li>
-              <li><a href="#" className="text-sm text-muted-foreground hover:text-foreground">Contact</a></li>
+              <li>
+                <button
+                  onClick={() => setLocation('/about')}
+                  className="text-sm text-muted-foreground hover:text-foreground"
+                >
+                  About
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => setLocation('/contact')}
+                  className="text-sm text-muted-foreground hover:text-foreground"
+                >
+                  Contact
+                </button>
+              </li>
             </ul>
           </div>
 
           <div>
             <h4 className="font-semibold mb-4">Legal</h4>
             <ul className="space-y-2">
-              <li><a href="#" className="text-sm text-muted-foreground hover:text-foreground">Privacy</a></li>
-              <li><a href="#" className="text-sm text-muted-foreground hover:text-foreground">Terms</a></li>
-              <li><a href="#" className="text-sm text-muted-foreground hover:text-foreground">Security</a></li>
+              <li>
+                <button
+                  onClick={() => setLocation('/privacy')}
+                  className="text-sm text-muted-foreground hover:text-foreground"
+                >
+                  Privacy
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => setLocation('/terms')}
+                  className="text-sm text-muted-foreground hover:text-foreground"
+                >
+                  Terms
+                </button>
+              </li>
             </ul>
           </div>
         </div>

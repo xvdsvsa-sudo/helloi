@@ -1,10 +1,12 @@
 import { Button } from '@/components/ui/button';
 import { Play, ArrowRight } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { useLocation } from 'wouter';
 import heroImage from '@assets/generated_images/diverse_students_using_AI_education_31088b87.png';
 
 export function HeroSection() {
   const { t } = useLanguage();
+  const [, setLocation] = useLocation();
 
   return (
     <section className="relative min-h-screen flex items-center overflow-hidden">
@@ -27,11 +29,22 @@ export function HeroSection() {
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4">
-              <Button size="lg" className="gap-2" data-testid="button-start-trial">
+              <Button
+                size="lg"
+                className="gap-2"
+                onClick={() => setLocation('/register')}
+                data-testid="button-start-trial"
+              >
                 {t('hero.cta.start')}
                 <ArrowRight className="h-4 w-4" />
               </Button>
-              <Button size="lg" variant="outline" className="gap-2 backdrop-blur-sm" data-testid="button-watch-demo">
+              <Button
+                size="lg"
+                variant="outline"
+                className="gap-2 backdrop-blur-sm"
+                onClick={() => document.getElementById('features')?.scrollIntoView({ behavior: 'smooth' })}
+                data-testid="button-watch-demo"
+              >
                 <Play className="h-4 w-4" />
                 {t('hero.cta.demo')}
               </Button>
